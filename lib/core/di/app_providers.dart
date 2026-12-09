@@ -20,7 +20,7 @@ final noticesRepositoryProvider = Provider<NoticesRepository>(
 @riverpod
 class ThemeModeController extends _$ThemeModeController {
   @override
-  ThemeMode build() => ThemeMode.system;
+  ThemeMode build() => ThemeMode.light;
 
   void toggle(Brightness currentBrightness) {
     state = currentBrightness == Brightness.dark

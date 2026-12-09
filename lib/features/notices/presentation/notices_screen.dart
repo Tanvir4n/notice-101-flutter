@@ -75,31 +75,36 @@ class NoticesScreen extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _HeaderBar(
-              canMarkAllRead: canMarkAllRead,
-              onMarkAllRead: controller.markAllAsRead,
-              onOpenDebug: () {
-                showModalBottomSheet<void>(
-                  context: context,
-                  builder: (_) => const DebugControlsSheet(),
-                );
-              },
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _HeaderBar(
+                  canMarkAllRead: canMarkAllRead,
+                  onMarkAllRead: controller.markAllAsRead,
+                  onOpenDebug: () {
+                    showModalBottomSheet<void>(
+                      context: context,
+                      builder: (_) => const DebugControlsSheet(),
+                    );
+                  },
+                ),
+                if (!state.isLoading && !state.hasError)
+                  _FilterChipsBar(
+                    readFilter: state.readFilter,
+                    selectedCategory: state.selectedCategory,
+                    unreadCount: state.unreadCount,
+                    onSelectReadFilter: controller.setReadFilter,
+                    onToggleCategory: controller.toggleCategoryFilter,
+                  ),
+                Expanded(
+                  child: _buildBody(context, state, controller, tokens),
+                ),
+              ],
             ),
-            if (!state.isLoading && !state.hasError)
-              _FilterChipsBar(
-                readFilter: state.readFilter,
-                selectedCategory: state.selectedCategory,
-                unreadCount: state.unreadCount,
-                onSelectReadFilter: controller.setReadFilter,
-                onToggleCategory: controller.toggleCategoryFilter,
-              ),
-            Expanded(
-              child: _buildBody(context, state, controller, tokens),
-            ),
-          ],
+          ),
         ),
       ),
     );
