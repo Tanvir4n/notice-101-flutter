@@ -37,7 +37,7 @@ class NoticesScreen extends ConsumerWidget {
               content: Text(message),
               action: SnackBarAction(
                 label: 'retry_caps'.tr(),
-                textColor: tokens.primary,
+                textColor: tokens.snackbarAction,
                 onPressed: () => controller.retryFailure(failure),
               ),
             ),
@@ -219,7 +219,7 @@ class _HeaderBar extends StatelessWidget {
             onPressed: canMarkAllRead ? onMarkAllRead : null,
             style: TextButton.styleFrom(
               foregroundColor: tokens.primary,
-              disabledForegroundColor: tokens.mutedInk.withValues(alpha: 0.45),
+              disabledForegroundColor: Colors.transparent,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             ),
             child: Text(
@@ -280,41 +280,38 @@ class _FilterChipsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.noticeTokens;
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    return Padding(
       padding: EdgeInsets.fromLTRB(
         tokens.spaceLg,
         tokens.spaceXs,
         tokens.spaceLg,
         tokens.spaceMd,
       ),
-      child: Row(
+      child: Wrap(
+        spacing: tokens.spaceSm,
+        runSpacing: tokens.spaceSm,
         children: [
           _FilterPill(
             label: 'filter_all'.tr(),
             selected: readFilter == NoticeReadFilter.all,
             onTap: () => onSelectReadFilter(NoticeReadFilter.all),
           ),
-          SizedBox(width: tokens.spaceSm),
           _FilterPill(
             label: 'filter_unread'.tr(),
             badgeCount: unreadCount,
             selected: readFilter == NoticeReadFilter.unread,
             onTap: () => onSelectReadFilter(NoticeReadFilter.unread),
           ),
-          SizedBox(width: tokens.spaceSm),
           _FilterPill(
             label: 'category_exams'.tr(),
             selected: selectedCategory == NoticeCategory.exams,
             onTap: () => onToggleCategory(NoticeCategory.exams),
           ),
-          SizedBox(width: tokens.spaceSm),
           _FilterPill(
             label: 'category_classes'.tr(),
             selected: selectedCategory == NoticeCategory.classes,
             onTap: () => onToggleCategory(NoticeCategory.classes),
           ),
-          SizedBox(width: tokens.spaceSm),
           _FilterPill(
             label: 'category_general'.tr(),
             selected: selectedCategory == NoticeCategory.general,

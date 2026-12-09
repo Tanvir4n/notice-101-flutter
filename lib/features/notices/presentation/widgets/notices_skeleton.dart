@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 
-/// Pulsing skeleton placeholders shown while notices are loading.
+/// Pulsing skeleton placeholders matching the Loading wireframe.
 class NoticesSkeletonList extends StatefulWidget {
   const NoticesSkeletonList({super.key});
 
@@ -50,62 +50,47 @@ class _NoticesSkeletonListState extends State<NoticesSkeletonList>
             tokens.spaceXl,
           ),
           itemCount: 5,
-          separatorBuilder: (_, __) => SizedBox(height: tokens.spaceMd),
-          itemBuilder: (_, index) {
-            return Container(
-              padding: EdgeInsets.all(tokens.spaceMd + 2),
-              decoration: BoxDecoration(
-                color: tokens.surfaceCard,
-                borderRadius: BorderRadius.circular(tokens.cardRadius),
-                border: Border.all(color: tokens.readBorder),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: color,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+          separatorBuilder: (_, __) => SizedBox(height: tokens.spaceLg),
+          itemBuilder: (_, __) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  SizedBox(width: tokens.spaceMd),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          height: 14,
-                          width: index.isEven ? 180 : 140,
-                          decoration: BoxDecoration(
-                            color: color,
-                            borderRadius: BorderRadius.circular(7),
-                          ),
+                ),
+                SizedBox(width: tokens.spaceMd + 2),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        height: 13,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: color,
+                          borderRadius: BorderRadius.circular(7),
                         ),
-                        SizedBox(height: tokens.spaceSm),
-                        Container(
+                      ),
+                      SizedBox(height: tokens.spaceSm + 2),
+                      FractionallySizedBox(
+                        widthFactor: 0.62,
+                        child: Container(
                           height: 12,
-                          width: double.infinity,
                           decoration: BoxDecoration(
                             color: color,
                             borderRadius: BorderRadius.circular(6),
                           ),
                         ),
-                        SizedBox(height: tokens.spaceXs + 2),
-                        Container(
-                          height: 11,
-                          width: 110,
-                          decoration: BoxDecoration(
-                            color: color,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         );

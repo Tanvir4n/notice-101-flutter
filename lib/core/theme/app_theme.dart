@@ -19,6 +19,7 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
     required this.skeletonHighlight,
     required this.snackbarBg,
     required this.snackbarFg,
+    required this.snackbarAction,
     required this.spaceXs,
     required this.spaceSm,
     required this.spaceMd,
@@ -42,6 +43,7 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
   final Color skeletonHighlight;
   final Color snackbarBg;
   final Color snackbarFg;
+  final Color snackbarAction;
 
   final double spaceXs;
   final double spaceSm;
@@ -59,13 +61,14 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
     error: Color(0xFFE5484D),
     errorSoft: Color(0xFFFDECEC),
     surfaceCard: Color(0xFFFFFFFF),
-    unreadCardBg: Color(0xFFF6FCFE),
-    unreadBorder: Color(0xFFB5E3EE),
-    readBorder: Color(0xFFE5E9EE),
+    unreadCardBg: Color(0xFFFFFFFF),
+    unreadBorder: Color(0xFFE2E8F0),
+    readBorder: Color(0xFFE2E8F0),
     skeletonBase: Color(0xFFE2E8F0),
     skeletonHighlight: Color(0xFFF1F5F9),
     snackbarBg: Color(0xFF0F2530),
     snackbarFg: Color(0xFFFFFFFF),
+    snackbarAction: Color(0xFFF5B841),
     spaceXs: 4,
     spaceSm: 8,
     spaceMd: 12,
@@ -90,6 +93,7 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
     skeletonHighlight: Color(0xFF284A5A),
     snackbarBg: Color(0xFF1E293B),
     snackbarFg: Color(0xFFF8FAFC),
+    snackbarAction: Color(0xFFF5B841),
     spaceXs: 4,
     spaceSm: 8,
     spaceMd: 12,
@@ -115,6 +119,7 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
     Color? skeletonHighlight,
     Color? snackbarBg,
     Color? snackbarFg,
+    Color? snackbarAction,
   }) {
     return NoticeThemeTokens(
       primary: primary ?? this.primary,
@@ -131,6 +136,7 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
       skeletonHighlight: skeletonHighlight ?? this.skeletonHighlight,
       snackbarBg: snackbarBg ?? this.snackbarBg,
       snackbarFg: snackbarFg ?? this.snackbarFg,
+      snackbarAction: snackbarAction ?? this.snackbarAction,
       spaceXs: spaceXs,
       spaceSm: spaceSm,
       spaceMd: spaceMd,
@@ -159,6 +165,7 @@ class NoticeThemeTokens extends ThemeExtension<NoticeThemeTokens> {
       skeletonHighlight: Color.lerp(skeletonHighlight, other.skeletonHighlight, t) ?? skeletonHighlight,
       snackbarBg: Color.lerp(snackbarBg, other.snackbarBg, t) ?? snackbarBg,
       snackbarFg: Color.lerp(snackbarFg, other.snackbarFg, t) ?? snackbarFg,
+      snackbarAction: Color.lerp(snackbarAction, other.snackbarAction, t) ?? snackbarAction,
       spaceXs: spaceXs,
       spaceSm: spaceSm,
       spaceMd: spaceMd,
@@ -179,15 +186,15 @@ abstract final class AppTheme {
       brightness: Brightness.light,
       primary: tokens.primary,
       error: tokens.error,
-      surface: const Color(0xFFF8FAFC),
+      surface: const Color(0xFFFFFFFF),
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+      scaffoldBackgroundColor: const Color(0xFFFFFFFF),
       appBarTheme: AppBarTheme(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: const Color(0xFFFFFFFF),
         foregroundColor: tokens.ink,
         elevation: 0,
         scrolledUnderElevation: 0,

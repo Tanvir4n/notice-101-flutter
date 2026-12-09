@@ -125,12 +125,10 @@ class NoticesErrorView extends StatelessWidget {
                 backgroundColor: tokens.primary,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 28,
+                  horizontal: 30,
                   vertical: 12,
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shape: const StadiumBorder(),
               ),
               child: Text(
                 'retry'.tr(),

@@ -49,17 +49,20 @@ class NoticeCard extends StatelessWidget {
         alignment: Alignment.centerRight,
         isUnread: isUnread,
       ),
-      child: AnimatedContainer(
+      child: AnimatedOpacity(
         duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-        decoration: BoxDecoration(
-          color: cardColor,
-          borderRadius: BorderRadius.circular(tokens.cardRadius),
-          border: Border.all(
-            color: borderColor,
-            width: isUnread ? 1.3 : 1.0,
+        opacity: isUnread ? 1.0 : 0.52,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          decoration: BoxDecoration(
+            color: cardColor,
+            borderRadius: BorderRadius.circular(tokens.cardRadius),
+            border: Border.all(
+              color: borderColor,
+              width: 1.0,
+            ),
           ),
-        ),
         child: Material(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(tokens.cardRadius),
@@ -125,19 +128,12 @@ class NoticeCard extends StatelessWidget {
                       ),
                       SizedBox(width: tokens.spaceSm),
                       if (isUnread)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: tokens.tint,
-                            borderRadius: BorderRadius.circular(999),
-                          ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
                           child: Text(
                             'badge_new'.tr(),
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                               color: tokens.primary,
                             ),
@@ -218,6 +214,7 @@ class NoticeCard extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
       ),
     );
