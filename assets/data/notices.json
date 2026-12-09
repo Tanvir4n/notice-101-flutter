@@ -1,0 +1,133 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true,
+      "attachment_url": "https://example.edu/recordings/eng-live-05",
+      "attachment_label_en": "Watch recording",
+      "attachment_label_bn": "রেকর্ডিং দেখুন"
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The final term exam routine is now published. Check your assigned hall and seat number before Friday.",
+      "body_bn": "চূড়ান্ত পরীক্ষার রুটিন প্রকাশিত হয়েছে। শুক্রবারের আগে আপনার হল ও সিট নম্বর দেখে নিন।",
+      "published_at": "08:15:00",
+      "is_read": false,
+      "attachment_url": "https://example.edu/exams/final-routine.pdf",
+      "attachment_label_en": "Routine PDF",
+      "attachment_label_bn": "রুটিন পিডিএফ"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যুক্ত হয়েছে",
+      "body_en": "A Physics problem-solving session has been added for Thursday at 6 PM. Join from the Classes tab.",
+      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৬টায় পদার্থবিজ্ঞানের সমস্যা সমাধান সেশন যুক্ত হয়েছে। ক্লাস ট্যাব থেকে যোগ দিন।",
+      "published_at": "10:20:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Monthly tuition fee submission closes on the 15th. Pay early to avoid late charges.",
+      "body_bn": "মাসিক টিউশন ফি জমার শেষ তারিখ ১৫ তারিখ। জরিমানা এড়াতে আগেই পরিশোধ করুন।",
+      "published_at": "12:10:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Chemistry lab viva schedule",
+      "title_bn": "রসায়ন ল্যাব ভাইভা সময়সূচী",
+      "body_en": "Group A and Group B lab viva will be held in Room 204 next Tuesday from 9 AM.",
+      "body_bn": "গ্রুপ এ ও বি-এর ল্যাব ভাইভা আগামী মঙ্গলবার সকাল ৯টা থেকে কক্ষ ২০৪-এ অনুষ্ঠিত হবে।",
+      "published_at": "13:40:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Biology notes uploaded",
+      "title_bn": "জীববিজ্ঞান নোট আপলোড হয়েছে",
+      "body_en": "Chapter 4 summary slides and practice questions are now available for download.",
+      "body_bn": "অধ্যায় ৪-এর সংক্ষিপ্ত স্লাইড ও অনুশীলনী প্রশ্ন এখন ডাউনলোডের জন্য উপলব্ধ।",
+      "published_at": "14:55:00",
+      "is_read": true,
+      "attachment_url": "https://example.edu/notes/bio-ch4.pdf",
+      "attachment_label_en": "Chapter 4 Notes",
+      "attachment_label_bn": "অধ্যায় ৪ নোট"
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "During exam prep week, the central library will stay open until 9 PM every day.",
+      "body_bn": "পরীক্ষার প্রস্তুতি সপ্তাহে কেন্দ্রীয় লাইব্রেরি প্রতিদিন রাত ৯টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "15:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Admit card correction window",
+      "title_bn": "প্রবেশপত্র সংশোধনের সময়সীমা",
+      "body_en": "Report any spelling or subject code mismatch on your admit card to the office by Wednesday 3 PM.",
+      "body_bn": "প্রবেশপত্রে বানান বা বিষয় কোডে কোনো ভুল থাকলে বুধবার বিকাল ৩টার মধ্যে অফিসে জানান।",
+      "published_at": "18:05:00",
+      "is_read": false
+    }
+  ]
+}
