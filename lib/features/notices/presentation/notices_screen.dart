@@ -193,7 +193,6 @@ class _HeaderBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.noticeTokens;
-    final isBangla = context.locale.languageCode == 'bn';
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -230,28 +229,12 @@ class _HeaderBar extends StatelessWidget {
               ),
             ),
           ),
-          TextButton(
-            onPressed: () {
-              context.setLocale(
-                isBangla ? const Locale('en') : const Locale('bn'),
-              );
-            },
-            style: TextButton.styleFrom(
-              foregroundColor: tokens.ink,
-              minimumSize: const Size(40, 36),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-            ),
-            child: Text(
-              'language_toggle'.tr(),
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-            ),
-          ),
           IconButton(
             onPressed: onOpenDebug,
             icon: Icon(
-              Icons.tune_rounded,
-              size: 20,
-              color: tokens.mutedInk,
+              Icons.more_vert_rounded,
+              size: 18,
+              color: tokens.mutedInk.withValues(alpha: 0.7),
             ),
             tooltip: 'debug_menu_title'.tr(),
           ),

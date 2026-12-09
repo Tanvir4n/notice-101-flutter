@@ -83,6 +83,18 @@ class _DebugControlsSheetState extends ConsumerState<DebugControlsSheet> {
             const Divider(),
             ListTile(
               contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.translate_rounded, color: tokens.primary),
+              title: Text('language_toggle'.tr()),
+              onTap: () {
+                final isBangla = context.locale.languageCode == 'bn';
+                context.setLocale(
+                  isBangla ? const Locale('en') : const Locale('bn'),
+                );
+                Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.brightness_6_outlined, color: tokens.primary),
               title: Text('debug_toggle_theme'.tr()),
               onTap: () {

@@ -138,14 +138,6 @@ class NoticeCard extends StatelessWidget {
                               color: tokens.primary,
                             ),
                           ),
-                        )
-                      else
-                        Icon(
-                          isExpanded
-                              ? Icons.keyboard_arrow_up_rounded
-                              : Icons.keyboard_arrow_down_rounded,
-                          size: 20,
-                          color: tokens.mutedInk,
                         ),
                     ],
                   ),
@@ -155,18 +147,10 @@ class NoticeCard extends StatelessWidget {
                     alignment: Alignment.topLeft,
                     child: isExpanded
                         ? Padding(
-                            padding: EdgeInsets.only(
-                              top: tokens.spaceMd,
-                              left: 48 + tokens.spaceMd,
-                            ),
+                            padding: EdgeInsets.only(top: tokens.spaceMd),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Divider(
-                                  height: 1,
-                                  color: tokens.readBorder,
-                                ),
-                                SizedBox(height: tokens.spaceSm + 2),
                                 Text(
                                   notice.localizedBody(lang),
                                   style: TextStyle(
