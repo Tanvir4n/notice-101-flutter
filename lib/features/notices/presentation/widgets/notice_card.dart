@@ -52,153 +52,158 @@ class NoticeCard extends StatelessWidget {
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 220),
         opacity: isUnread ? 1.0 : 0.52,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOut,
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(tokens.cardRadius),
-            border: Border.all(
-              color: borderColor,
-              width: 1.0,
-            ),
-          ),
-        child: Material(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(tokens.cardRadius),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(tokens.cardRadius),
-            child: Padding(
-              padding: EdgeInsets.all(tokens.spaceMd + 2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _CategoryIcon(
-                        category: notice.category,
-                        isUnread: isUnread,
-                      ),
-                      SizedBox(width: tokens.spaceMd),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (isUnread) ...[
-                                  Container(
-                                    width: 8,
-                                    height: 8,
-                                    margin: const EdgeInsets.only(top: 6, right: 6),
-                                    decoration: BoxDecoration(
-                                      color: tokens.primary,
-                                      shape: BoxShape.circle,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+              decoration: BoxDecoration(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(tokens.cardRadius),
+                border: Border.all(
+                  color: borderColor,
+                  width: 1.0,
+                ),
+              ),
+              child: Material(
+                color: Colors.transparent,
+                borderRadius: BorderRadius.circular(tokens.cardRadius),
+                child: InkWell(
+                  onTap: onTap,
+                  borderRadius: BorderRadius.circular(tokens.cardRadius),
+                  child: Padding(
+                    padding: EdgeInsets.all(tokens.spaceMd + 2),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _CategoryIcon(
+                          category: notice.category,
+                          isUnread: isUnread,
+                        ),
+                        SizedBox(width: tokens.spaceMd),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (isUnread) ...[
+                                    Container(
+                                      width: 8,
+                                      height: 8,
+                                      margin: const EdgeInsets.only(top: 6, right: 6),
+                                      decoration: BoxDecoration(
+                                        color: tokens.primary,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                  ],
+                                  Expanded(
+                                    child: Text(
+                                      notice.localizedTitle(lang),
+                                      style: TextStyle(
+                                        fontSize: 15.5,
+                                        height: 1.3,
+                                        fontWeight: isUnread
+                                            ? FontWeight.w700
+                                            : FontWeight.w500,
+                                        color: titleColor,
+                                      ),
                                     ),
                                   ),
                                 ],
-                                Expanded(
-                                  child: Text(
-                                    notice.localizedTitle(lang),
-                                    style: TextStyle(
-                                      fontSize: 15.5,
-                                      height: 1.3,
-                                      fontWeight: isUnread
-                                          ? FontWeight.w700
-                                          : FontWeight.w500,
-                                      color: titleColor,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: tokens.spaceXs),
-                            Text(
-                              '${notice.publishedAt} · ${_categoryLabel(notice.category)}',
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                color: subtitleColor,
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: tokens.spaceSm),
-                      if (isUnread)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            'badge_new'.tr(),
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: tokens.primary,
-                            ),
+                              SizedBox(height: tokens.spaceXs),
+                              Text(
+                                '${notice.publishedAt} · ${_categoryLabel(notice.category)}',
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  color: subtitleColor,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                    ],
-                  ),
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    alignment: Alignment.topLeft,
-                    child: isExpanded
-                        ? Padding(
-                            padding: EdgeInsets.only(top: tokens.spaceMd),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  notice.localizedBody(lang),
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    height: 1.5,
-                                    color: tokens.ink.withValues(
-                                      alpha: isUnread ? 0.92 : 0.78,
-                                    ),
-                                  ),
-                                ),
-                                if (notice.hasAttachment) ...[
-                                  SizedBox(height: tokens.spaceSm + 2),
-                                  ActionChip(
-                                    avatar: Icon(
-                                      Icons.link_rounded,
-                                      size: 16,
-                                      color: tokens.primary,
-                                    ),
-                                    label: Text(
-                                      notice.localizedAttachmentLabel(lang) ??
-                                          'attachment_fallback'.tr(),
-                                      style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w600,
-                                        color: tokens.primary,
-                                      ),
-                                    ),
-                                    backgroundColor: tokens.tint,
-                                    side: BorderSide(color: tokens.unreadBorder),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        tokens.chipRadius,
-                                      ),
-                                    ),
-                                    onPressed: () =>
-                                        onAttachmentTap(notice.attachmentUrl!),
-                                  ),
-                                ],
-                              ],
+                        SizedBox(width: tokens.spaceSm),
+                        if (isUnread)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              'badge_new'.tr(),
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: tokens.primary,
+                              ),
                             ),
-                          )
-                        : const SizedBox.shrink(),
+                          ),
+                      ],
+                    ),
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topLeft,
+              child: isExpanded
+                  ? Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        tokens.spaceXs,
+                        tokens.spaceSm + 2,
+                        tokens.spaceXs,
+                        tokens.spaceXs,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            notice.localizedBody(lang),
+                            style: TextStyle(
+                              fontSize: 14,
+                              height: 1.5,
+                              color: tokens.ink.withValues(
+                                alpha: isUnread ? 0.92 : 0.78,
+                              ),
+                            ),
+                          ),
+                          if (notice.hasAttachment) ...[
+                            SizedBox(height: tokens.spaceSm),
+                            ActionChip(
+                              avatar: Icon(
+                                Icons.link_rounded,
+                                size: 16,
+                                color: tokens.primary,
+                              ),
+                              label: Text(
+                                notice.localizedAttachmentLabel(lang) ??
+                                    'attachment_fallback'.tr(),
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: tokens.primary,
+                                ),
+                              ),
+                              backgroundColor: tokens.tint,
+                              side: BorderSide(color: tokens.unreadBorder),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  tokens.chipRadius,
+                                ),
+                              ),
+                              onPressed: () =>
+                                  onAttachmentTap(notice.attachmentUrl!),
+                            ),
+                          ],
+                        ],
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
         ),
       ),
     );
